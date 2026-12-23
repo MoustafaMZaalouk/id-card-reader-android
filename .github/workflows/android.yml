@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+# One run per ref at a time. Without this, a burst of pushes starts a run each,
+# and every failing run sends its own notification.
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest

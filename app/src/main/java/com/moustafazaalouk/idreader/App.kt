@@ -314,7 +314,14 @@ private fun NumberCard(numberText: String, onNumberChange: (String) -> Unit) {
             )
 
             if (numberText.isNotBlank()) {
-                if (parsed.ok) {
+                if (parsed.ok && !parsed.checksumMatches) {
+                    // Right shape, wrong check digit: one digit is probably wrong.
+                    Text(
+                        stringResource(R.string.number_checksum_warn),
+                        color = Warn,
+                        style = MaterialTheme.typography.labelLarge
+                    )
+                } else if (parsed.ok) {
                     Text(
                         stringResource(R.string.number_valid),
                         color = Teal,

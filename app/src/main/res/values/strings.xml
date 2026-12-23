@@ -5,6 +5,7 @@
 
     <string name="section_number">الرقم القومي</string>
     <string name="number_valid">الرقم سليم التركيب</string>
+    <string name="number_checksum_warn">الشكل سليم بس خانة التحقق مش متطابقة: فيه رقم غالباً غلط، راجعه</string>
     <string name="number_invalid">الرقم فيه مشكلة</string>
     <string name="birth">تاريخ الميلاد</string>
     <string name="age">السن</string>

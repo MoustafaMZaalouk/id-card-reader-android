@@ -36,7 +36,7 @@ class OcrEngine(private val context: Context) {
         val base = TessBaseAPI()
         val ok = base.init(dir.absolutePath, "ara")
         if (!ok) {
-            base.end()
+            base.recycle()
             return false
         }
         base.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
@@ -49,14 +49,14 @@ class OcrEngine(private val context: Context) {
         val base = api ?: TessBaseAPI().also { api = it }
         base.setImage(bitmap)
         val text = base.getUTF8Text() ?: ""
-        val confidence = base.meanConfidence
+        val confidence = base.meanConfidence()
         base.clear()
         val lines = text.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
         return Result(text, lines, confidence)
     }
 
     fun close() {
-        api?.end()
+        api?.recycle()
         api = null
     }
 }

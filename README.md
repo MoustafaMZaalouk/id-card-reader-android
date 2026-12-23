@@ -90,7 +90,9 @@ Actions run's artifact), copy it to the phone, open it, and allow installing fro
 this source when Android asks. It is a debug build, signed with the debug key —
 fine for personal use, not for distribution on Play.
 
-Requires Android 7.0 (API 24) or newer.
+Requires Android 7.0 (API 24) or newer. The debug APK is about 45 MB because a
+debug build carries all four CPU architectures and no code shrinking; a release
+build with R8 would be a fraction of that.
 
 ## Build it yourself
 

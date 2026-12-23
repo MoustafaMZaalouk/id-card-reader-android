@@ -114,7 +114,11 @@ fun IdReaderApp() {
                 return@launch
             }
             val prepared = withContext(Dispatchers.Default) {
-                Preprocess.forOcr(Preprocess.loadScaled(bitmap))
+                val scaled = Preprocess.loadScaled(bitmap)
+                // Which way up is it? Matched from the card's printed layout, not
+                // from OCR: Arabic read upside down still looks like Arabic.
+                val upright = Preprocess.upright(scaled, side)
+                Preprocess.forOcr(upright)
             }
             val ready = withContext(Dispatchers.Default) { engine.ensureReady() }
             if (!ready) {

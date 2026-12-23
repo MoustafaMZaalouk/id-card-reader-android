@@ -1,6 +1,7 @@
 package com.moustafazaalouk.idreader
 
 import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.graphics.Canvas
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -56,5 +57,22 @@ object Preprocess {
         if (bitmap.width <= maxWidth) return bitmap
         val scale = maxWidth.toFloat() / bitmap.width
         return Bitmap.createScaledBitmap(bitmap, maxWidth, (bitmap.height * scale).toInt(), true)
+    }
+
+    /**
+     * Rotate the card upright using its printed layout (see [Orientation]).
+     * A low-confidence answer leaves the image untouched rather than guessing.
+     */
+    fun upright(source: Bitmap, side: String): Bitmap {
+        val w = 200
+        val h = (source.height.toFloat() * w / source.width).toInt().coerceAtLeast(1)
+        val small = Bitmap.createScaledBitmap(source, w, h, true)
+        val pixels = IntArray(w * h)
+        small.getPixels(pixels, 0, w, 0, 0, w, h)
+        val result = Orientation.score(pixels, w, h, side)
+        if (result.rotation == 0 || result.margin < 0.02) return source
+        val matrix = Matrix()
+        matrix.postRotate(result.rotation.toFloat())
+        return Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
     }
 }

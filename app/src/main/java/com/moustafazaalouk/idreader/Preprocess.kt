@@ -14,7 +14,7 @@ import android.graphics.Rect
  */
 object Preprocess {
 
-    private const val TARGET_WIDTH = 1600
+    private const val TARGET_WIDTH = 3200
 
     fun forOcr(source: Bitmap): Bitmap {
         val scale = if (source.width > TARGET_WIDTH) TARGET_WIDTH.toFloat() / source.width else 1f

@@ -77,6 +77,24 @@ class OcrEngine(private val context: Context) {
         return Result(text, lines, confidence, words)
     }
 
+    /**
+     * One line, digits only, on an already-prepared crop. Used by the number pass.
+     */
+    fun recognizeDigits(bitmap: Bitmap): String {
+        val base = api ?: return ""
+        return try {
+            base.setPageSegMode(TessBaseAPI.PageSegMode.PSM_SINGLE_LINE)
+            base.setVariable("tessedit_char_whitelist", "0123456789\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669")
+            base.setImage(bitmap)
+            val text = base.getUTF8Text() ?: ""
+            base.clear()
+            text
+        } finally {
+            base.setVariable("tessedit_char_whitelist", "")
+            base.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
+        }
+    }
+
     fun close() {
         api?.recycle()
         api = null

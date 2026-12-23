@@ -132,7 +132,13 @@ fun IdReaderApp() {
             val data = SideData(fields, result.text, result.confidence, true)
             if (side == "front") front = data else back = data
             if (numberText.isBlank()) {
-                IdNumber.findCandidates(result.text).firstOrNull()?.let { numberText = it }
+                // Dedicated pass first: the general read drops the 14-digit number.
+                val fromBand = withContext(Dispatchers.Default) { NumberBand.scan(engine, prepared) }
+                if (fromBand != null) {
+                    numberText = fromBand
+                } else {
+                    IdNumber.findCandidates(result.text).firstOrNull()?.let { numberText = it }
+                }
             }
             busy = null
         }

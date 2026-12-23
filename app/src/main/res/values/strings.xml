@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قارئ البطاقة</string>
+    <string name="tagline">الرقم القومي المصري · على الجهاز</string>
+
+    <string name="section_number">الرقم القومي</string>
+    <string name="number_valid">الرقم سليم التركيب</string>
+    <string name="number_invalid">الرقم فيه مشكلة</string>
+    <string name="birth">تاريخ الميلاد</string>
+    <string name="age">السن</string>
+    <string name="gender">النوع</string>
+    <string name="male">ذكر</string>
+    <string name="female">أنثى</string>
+    <string name="governorate">محافظة الميلاد</string>
+    <string name="serial">التسلسل</string>
+    <string name="check_digit">خانة التحقق</string>
+    <string name="checksum_ok">خانة التحقق متوافقة مع الطريقة الشائعة (غير رسمية)</string>
+    <string name="checksum_note">خانة التحقق مش متوافقة مع الطريقة الشائعة (غير رسمية). ده مش دليل إن الرقم غلط، بس راجعه.</string>
+
+    <string name="err_length">الرقم القومي لازم يكون ١٤ رقم، اللي اتقرا %1$s.</string>
+    <string name="err_century">أول رقم لازم يكون ٢ (مواليد ١٩٠٠–١٩٩٩) أو ٣ (مواليد ٢٠٠٠–٢٠٩٩).</string>
+    <string name="err_date">تاريخ الميلاد جوه الرقم مش تاريخ حقيقي (%1$s).</string>
+    <string name="err_future">تاريخ الميلاد طالع في المستقبل.</string>
+    <string name="err_governorate">كود المحافظة %1$s مش موجود في جدول الأكواد.</string>
+
+    <string name="section_front">الوش</string>
+    <string name="section_back">الضهر</string>
+    <string name="from_camera">كاميرا</string>
+    <string name="from_gallery">من الجهاز</string>
+    <string name="side_empty">صوّر الوش أو اختار صورة من الجهاز.</string>
+    <string name="side_no_fields">القراءة مطلعتش حقول معروفة. بص على النص الخام تحت واكتب اللي محتاجه بنفسك.</string>
+    <string name="quality">جودة القراءة %1$d%%</string>
+
+    <string name="needs_check">راجعها</string>
+    <string name="read_ok">مقروءة</string>
+    <string name="show_raw">النص الخام</string>
+    <string name="hide_raw">إخفاء النص الخام</string>
+
+    <string name="field_number">الرقم القومي</string>
+    <string name="field_name">الاسم</string>
+    <string name="field_address">العنوان</string>
+    <string name="field_birth_place">محل الميلاد</string>
+    <string name="field_gender">النوع</string>
+    <string name="field_religion">الديانة</string>
+    <string name="field_marital">الحالة الاجتماعية</string>
+    <string name="field_job">المهنة / الدراسة</string>
+    <string name="field_employer">جهة العمل</string>
+    <string name="field_spouse">اسم الزوج/الزوجة</string>
+    <string name="field_issue">جهة الإصدار</string>
+    <string name="field_issue_date">تاريخ الإصدار</string>
+    <string name="field_expiry">تاريخ الانتهاء</string>
+
+    <string name="working">بقرا الصورة…</string>
+    <string name="working_hint">كل حاجة بتحصل على الجهاز، مفيش حاجة بتطلع منه.</string>
+    <string name="error_image">مش قادر أفتح الصورة.</string>
+    <string name="error_ocr">محرك القراءة مشتغلش. اقفل التطبيق وافتحه تاني.</string>
+    <string name="privacy_line">الصورة والنص مش بيطلعوا من الجهاز. التطبيق مش جهة تحقق رسمية ومش بيثبت إن البطاقة سليمة.</string>
+    <string name="export">تصدير</string>
+    <string name="clear">مسح</string>
+</resources>

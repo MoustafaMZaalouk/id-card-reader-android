@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Card Reader</string>
+    <string name="tagline">Egyptian national ID · on device</string>
+
+    <string name="section_number">National ID number</string>
+    <string name="number_valid">Structure is valid</string>
+    <string name="number_invalid">Something is wrong with the number</string>
+    <string name="birth">Date of birth</string>
+    <string name="age">Age</string>
+    <string name="gender">Sex</string>
+    <string name="male">Male</string>
+    <string name="female">Female</string>
+    <string name="governorate">Governorate of birth</string>
+    <string name="serial">Serial</string>
+    <string name="check_digit">Check digit</string>
+    <string name="checksum_ok">Check digit matches the common scheme (unofficial)</string>
+    <string name="checksum_note">Check digit does not match the common scheme (unofficial). That is not proof the number is wrong, but check it.</string>
+
+    <string name="err_length">A national ID is exactly 14 digits; got %1$s.</string>
+    <string name="err_century">The first digit must be 2 (born 1900-1999) or 3 (born 2000-2099).</string>
+    <string name="err_date">The birth date inside the number is not a real date (%1$s).</string>
+    <string name="err_future">The birth date is in the future.</string>
+    <string name="err_governorate">Governorate code %1$s is not in the code table.</string>
+
+    <string name="section_front">Front</string>
+    <string name="section_back">Back</string>
+    <string name="from_camera">Camera</string>
+    <string name="from_gallery">From device</string>
+    <string name="side_empty">Photograph this side or pick an image from the device.</string>
+    <string name="side_no_fields">No known fields were read. Look at the raw text below and type what you need.</string>
+    <string name="quality">Read quality %1$d%%</string>
+
+    <string name="needs_check">check this</string>
+    <string name="read_ok">read</string>
+    <string name="show_raw">Raw text</string>
+    <string name="hide_raw">Hide raw text</string>
+
+    <string name="field_number">ID number</string>
+    <string name="field_name">Name</string>
+    <string name="field_address">Address</string>
+    <string name="field_birth_place">Place of birth</string>
+    <string name="field_gender">Sex</string>
+    <string name="field_religion">Religion</string>
+    <string name="field_marital">Marital status</string>
+    <string name="field_job">Job / study</string>
+    <string name="field_employer">Employer</string>
+    <string name="field_spouse">Spouse name</string>
+    <string name="field_issue">Issuing office</string>
+    <string name="field_issue_date">Issue date</string>
+    <string name="field_expiry">Expiry date</string>
+
+    <string name="working">Reading the image…</string>
+    <string name="working_hint">Everything happens on the device; nothing leaves it.</string>
+    <string name="error_image">Could not open that image.</string>
+    <string name="error_ocr">The OCR engine did not start. Close the app and open it again.</string>
+    <string name="privacy_line">The image and the text never leave the device. This app is not an official verification service and does not prove a card is genuine.</string>
+    <string name="export">Export</string>
+    <string name="clear">Clear</string>
+</resources>

@@ -68,7 +68,7 @@ class OcrEngine(private val context: Context) {
                 val word = it.getUTF8Text(level)
                 val rect = it.getBoundingRect(level)
                 if (!word.isNullOrBlank() && rect != null) {
-                    words.add(Word(word.trim(), rect.left, rect.top, rect.width(), rect.height(), it.confidence(level)))
+                    words.add(Word(word.trim(), rect.left, rect.top, rect.width(), rect.height(), 0))
                 }
             } while (it.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
         }

@@ -14,7 +14,15 @@ import java.io.File
  */
 class OcrEngine(private val context: Context) {
 
-    data class Result(val text: String, val lines: List<String>, val confidence: Int)
+    /** One recognised word with its box on the rectified card. */
+    data class Word(val text: String, val x: Int, val y: Int, val w: Int, val h: Int, val confidence: Int)
+
+    data class Result(
+        val text: String,
+        val lines: List<String>,
+        val confidence: Int,
+        val words: List<Word> = emptyList()
+    )
 
     private var api: TessBaseAPI? = null
 
@@ -50,9 +58,23 @@ class OcrEngine(private val context: Context) {
         base.setImage(bitmap)
         val text = base.getUTF8Text() ?: ""
         val confidence = base.meanConfidence()
+        val words = ArrayList<Word>()
+        // Word boxes are what the positional reader needs: a real card has no
+        // field labels, so where a word sits is the only signal there is.
+        base.resultIterator?.let { it ->
+            it.begin()
+            do {
+                val level = TessBaseAPI.PageIteratorLevel.RIL_WORD
+                val word = it.getUTF8Text(level)
+                val rect = it.getBoundingRect(level)
+                if (!word.isNullOrBlank() && rect != null) {
+                    words.add(Word(word.trim(), rect.left, rect.top, rect.width(), rect.height(), it.confidence(level)))
+                }
+            } while (it.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
+        }
         base.clear()
         val lines = text.split('\n').map { it.trim() }.filter { it.isNotEmpty() }
-        return Result(text, lines, confidence)
+        return Result(text, lines, confidence, words)
     }
 
     fun close() {

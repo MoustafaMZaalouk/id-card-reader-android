@@ -124,7 +124,11 @@ fun IdReaderApp() {
             }
             val result = withContext(Dispatchers.Default) { engine.recognize(prepared) }
             val keys = if (side == "front") FieldExtractor.FRONT_KEYS else FieldExtractor.BACK_KEYS
-            val fields = FieldExtractor.extract(result.lines, keys)
+            val fields = FieldExtractor.extract(result.lines, keys).toMutableMap()
+            // Positional pass wins over the label pass: real cards print no labels.
+            SlotExtractor.extract(result.words, side, prepared.width, prepared.height).forEach { (key, hit) ->
+                fields[key] = FieldExtractor.Field(key, hit.value, FieldExtractor.Status.READ)
+            }
             val data = SideData(fields, result.text, result.confidence, true)
             if (side == "front") front = data else back = data
             if (numberText.isBlank()) {
